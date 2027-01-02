@@ -104,6 +104,9 @@
                   "$ref": "#/components/schemas/MentionableSelectComponentForMessageRequest"
                 },
                 {
+                  "$ref": "#/components/schemas/OverflowMenuComponentForMessageRequest"
+                },
+                {
                   "$ref": "#/components/schemas/RoleSelectComponentForMessageRequest"
                 },
                 {
@@ -158,6 +161,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/MentionableSelectComponentResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/OverflowMenuComponentResponse"
                 },
                 {
                   "$ref": "#/components/schemas/RoleSelectComponentResponse"
@@ -883,9 +889,6 @@
           },
           "verify_key": {
             "type": "string"
-          },
-          "vibegrations_project_id": {
-            "$ref": "#/components/schemas/SnowflakeType"
           }
         },
         "required": [
@@ -1090,6 +1093,9 @@
           "bot": {
             "$ref": "#/components/schemas/UserResponse"
           },
+          "conjure_project_id": {
+            "$ref": "#/components/schemas/SnowflakeType"
+          },
           "cover_image": {
             "type": "string"
           },
@@ -1271,6 +1277,9 @@
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/ActionRowComponentResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/CollapsibleComponentResponse"
                 },
                 {
                   "$ref": "#/components/schemas/ContainerComponentResponse"
@@ -1957,6 +1966,110 @@
         ],
         "type": "integer"
       },
+      "CollapsibleComponentForMessageRequest": {
+        "properties": {
+          "id": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CollapsibleItemRequest"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageComponentTypes"
+              }
+            ],
+            "enum": [
+              24
+            ],
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "items"
+        ],
+        "type": "object"
+      },
+      "CollapsibleComponentResponse": {
+        "properties": {
+          "id": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "CollapsibleItemRequest": {
+        "properties": {
+          "components": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ActionRowComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/FileComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/MediaGalleryComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/SectionComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/SeparatorComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/TextDisplayComponentForMessageRequest"
+                }
+              ]
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expanded": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "label": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "components"
+        ],
+        "type": "object"
+      },
       "ComponentEmojiForRequest": {
         "properties": {
           "id": {
@@ -2011,6 +2124,9 @@
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/ActionRowComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/CollapsibleComponentForMessageRequest"
                 },
                 {
                   "$ref": "#/components/schemas/FileComponentForMessageRequest"
@@ -2082,6 +2198,9 @@
                   "$ref": "#/components/schemas/ActionRowComponentResponse"
                 },
                 {
+                  "$ref": "#/components/schemas/CollapsibleComponentResponse"
+                },
+                {
                   "$ref": "#/components/schemas/FileComponentResponse"
                 },
                 {
@@ -2126,6 +2245,18 @@
           "accent_color",
           "components",
           "spoiler"
+        ],
+        "type": "object"
+      },
+      "ContentScanMetadataResponse": {
+        "properties": {
+          "flags": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "flags"
         ],
         "type": "object"
       },
@@ -4238,6 +4369,108 @@
         ],
         "type": "object"
       },
+      "MenuActionItemComponentForMessageRequest": {
+        "properties": {
+          "custom_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "disabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "emoji": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ComponentEmojiForRequest"
+              }
+            ]
+          },
+          "id": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "style": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MenuActionItemStyleTypes"
+              }
+            ]
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageComponentTypes"
+              }
+            ],
+            "enum": [
+              26
+            ],
+            "format": "int32",
+            "type": "integer"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 512,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "label"
+        ],
+        "type": "object"
+      },
+      "MenuActionItemStyleTypes": {
+        "format": "int32",
+        "oneOf": [
+          {
+            "const": 1,
+            "title": "DEFAULT"
+          },
+          {
+            "const": 2,
+            "title": "DANGER"
+          },
+          {
+            "const": 3,
+            "title": "LINK"
+          }
+        ],
+        "type": "integer"
+      },
       "MessageActivityResponse": {
         "properties": {
           "party_id": {
@@ -4637,6 +4870,26 @@
             "const": 23,
             "description": "Checkbox component",
             "title": "CHECKBOX"
+          },
+          {
+            "const": 24,
+            "description": "Collapsible component",
+            "title": "COLLAPSIBLE"
+          },
+          {
+            "const": 25,
+            "description": "Overflow menu component",
+            "title": "OVERFLOW_MENU"
+          },
+          {
+            "const": 26,
+            "description": "Menu action item component",
+            "title": "MENU_ACTION_ITEM"
+          },
+          {
+            "const": 28,
+            "description": "Color picker component",
+            "title": "COLOR_PICKER"
           }
         ],
         "type": "integer"
@@ -4668,6 +4921,9 @@
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/ActionRowComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/CollapsibleComponentForMessageRequest"
                 },
                 {
                   "$ref": "#/components/schemas/ContainerComponentForMessageRequest"
@@ -4818,6 +5074,9 @@
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/ActionRowComponentForMessageRequest"
+                },
+                {
+                  "$ref": "#/components/schemas/CollapsibleComponentForMessageRequest"
                 },
                 {
                   "$ref": "#/components/schemas/ContainerComponentForMessageRequest"
@@ -5361,6 +5620,9 @@
                   "$ref": "#/components/schemas/ActionRowComponentResponse"
                 },
                 {
+                  "$ref": "#/components/schemas/CollapsibleComponentResponse"
+                },
+                {
                   "$ref": "#/components/schemas/ContainerComponentResponse"
                 },
                 {
@@ -5855,6 +6117,9 @@
                   "$ref": "#/components/schemas/ActionRowComponentResponse"
                 },
                 {
+                  "$ref": "#/components/schemas/CollapsibleComponentResponse"
+                },
+                {
                   "$ref": "#/components/schemas/ContainerComponentResponse"
                 },
                 {
@@ -6237,6 +6502,79 @@
           }
         ],
         "type": "string"
+      },
+      "OverflowMenuComponentForMessageRequest": {
+        "properties": {
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/OverflowMenuGroupRequest"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "id": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageComponentTypes"
+              }
+            ],
+            "enum": [
+              25
+            ],
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "groups"
+        ],
+        "type": "object"
+      },
+      "OverflowMenuComponentResponse": {
+        "properties": {
+          "id": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "OverflowMenuGroupRequest": {
+        "properties": {
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/MenuActionItemComponentForMessageRequest"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array"
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "components"
+        ],
+        "type": "object"
       },
       "PollAnswerCreateRequest": {
         "properties": {
@@ -6783,9 +7121,6 @@
           },
           "verify_key": {
             "type": "string"
-          },
-          "vibegrations_project_id": {
-            "$ref": "#/components/schemas/SnowflakeType"
           }
         },
         "required": [
@@ -7985,6 +8320,9 @@
                 "$ref": "#/components/schemas/ButtonComponentForMessageRequest"
               },
               {
+                "$ref": "#/components/schemas/OverflowMenuComponentForMessageRequest"
+              },
+              {
                 "$ref": "#/components/schemas/ThumbnailComponentForMessageRequest"
               }
             ]
@@ -8031,6 +8369,9 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ButtonComponentResponse"
+              },
+              {
+                "$ref": "#/components/schemas/OverflowMenuComponentResponse"
               },
               {
                 "$ref": "#/components/schemas/ThumbnailComponentResponse"
@@ -9310,6 +9651,16 @@
           "media": {
             "$ref": "#/components/schemas/UnfurledMediaRequest"
           },
+          "size": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ThumbnailComponentSizes"
+              }
+            ]
+          },
           "spoiler": {
             "type": [
               "boolean",
@@ -9375,6 +9726,37 @@
         ],
         "type": "object"
       },
+      "ThumbnailComponentSizes": {
+        "format": "int32",
+        "oneOf": [
+          {
+            "const": 0,
+            "description": "Large on wide layouts, medium on phones. Default",
+            "title": "LARGE_RESPONSIVE"
+          },
+          {
+            "const": 1,
+            "description": "Large on every layout",
+            "title": "LARGE"
+          },
+          {
+            "const": 2,
+            "description": "Medium on wide layouts, small on phones",
+            "title": "MEDIUM_RESPONSIVE"
+          },
+          {
+            "const": 3,
+            "description": "Medium on every layout",
+            "title": "MEDIUM"
+          },
+          {
+            "const": 4,
+            "description": "Small on every layout",
+            "title": "SMALL"
+          }
+        ],
+        "type": "integer"
+      },
       "UInt32Type": {
         "format": "int64",
         "maximum": 4294967295,
@@ -9412,11 +9794,18 @@
           "attachment_id": {
             "$ref": "#/components/schemas/SnowflakeType"
           },
+          "content_scan_metadata": {
+            "$ref": "#/components/schemas/ContentScanMetadataResponse"
+          },
           "content_type": {
             "type": [
               "string",
               "null"
             ]
+          },
+          "flags": {
+            "format": "int32",
+            "type": "integer"
           },
           "height": {
             "format": "int32",
@@ -9427,6 +9816,19 @@
           },
           "id": {
             "$ref": "#/components/schemas/SnowflakeType"
+          },
+          "placeholder": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "placeholder_version": {
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "proxy_url": {
             "type": "string"
@@ -9444,8 +9846,7 @@
         },
         "required": [
           "id",
-          "url",
-          "proxy_url"
+          "url"
         ],
         "type": "object"
       },

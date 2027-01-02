@@ -5,13 +5,13 @@ export type ClientOptions = {
 };
 
 export type ActionRowComponentForMessageRequest = {
-    components: Array<ButtonComponentForMessageRequest | ChannelSelectComponentForMessageRequest | MentionableSelectComponentForMessageRequest | RoleSelectComponentForMessageRequest | StringSelectComponentForMessageRequest | UserSelectComponentForMessageRequest>;
+    components: Array<ButtonComponentForMessageRequest | ChannelSelectComponentForMessageRequest | MentionableSelectComponentForMessageRequest | OverflowMenuComponentForMessageRequest | RoleSelectComponentForMessageRequest | StringSelectComponentForMessageRequest | UserSelectComponentForMessageRequest>;
     id?: number | null;
     type: MessageComponentTypes;
 };
 
 export type ActionRowComponentResponse = {
-    components: Array<ButtonComponentResponse | ChannelSelectComponentResponse | MentionableSelectComponentResponse | RoleSelectComponentResponse | StringSelectComponentResponse | TextInputComponentResponse | UserSelectComponentResponse>;
+    components: Array<ButtonComponentResponse | ChannelSelectComponentResponse | MentionableSelectComponentResponse | OverflowMenuComponentResponse | RoleSelectComponentResponse | StringSelectComponentResponse | TextInputComponentResponse | UserSelectComponentResponse>;
     id: number;
     type: MessageComponentTypes;
 };
@@ -76,7 +76,6 @@ export type ApplicationResponse = {
     terms_of_service_url?: string;
     type?: ApplicationTypes;
     verify_key: string;
-    vibegrations_project_id?: SnowflakeType;
 };
 
 /**
@@ -88,6 +87,7 @@ export type AvailableLocalesEnum = 'ar' | 'bg' | 'cs' | 'da' | 'de' | 'el' | 'en
 
 export type BasicApplicationResponseWithBot = {
     bot?: UserResponse;
+    conjure_project_id?: SnowflakeType;
     cover_image?: string;
     description: string;
     flags: number;
@@ -155,7 +155,7 @@ export type BasicMessageResponse = {
     author: UserResponse;
     call?: MessageCallResponse;
     channel_id: SnowflakeType;
-    components: Array<ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
+    components: Array<ActionRowComponentResponse | CollapsibleComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
     content: string;
     edited_timestamp: string | null;
     embeds: Array<MessageEmbedResponse>;
@@ -281,6 +281,23 @@ export type ChannelSelectDefaultValueResponse = {
 
 export type ChannelTypes = 1 | 3 | 0 | 2 | 4 | 5 | 10 | 11 | 12 | 13 | 14 | 15;
 
+export type CollapsibleComponentForMessageRequest = {
+    id?: number | null;
+    items: Array<CollapsibleItemRequest>;
+    type: MessageComponentTypes;
+};
+
+export type CollapsibleComponentResponse = {
+    id: number;
+};
+
+export type CollapsibleItemRequest = {
+    components: Array<ActionRowComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest>;
+    description?: string | null;
+    expanded?: boolean | null;
+    label: string;
+};
+
 export type ComponentEmojiForRequest = {
     id?: SnowflakeType;
     name: string;
@@ -294,7 +311,7 @@ export type ComponentEmojiResponse = {
 
 export type ContainerComponentForMessageRequest = {
     accent_color?: number | null;
-    components: Array<ActionRowComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest>;
+    components: Array<ActionRowComponentForMessageRequest | CollapsibleComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest>;
     id?: number | null;
     spoiler?: boolean | null;
     type: MessageComponentTypes;
@@ -302,10 +319,14 @@ export type ContainerComponentForMessageRequest = {
 
 export type ContainerComponentResponse = {
     accent_color: number | null;
-    components: Array<ActionRowComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
+    components: Array<ActionRowComponentResponse | CollapsibleComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
     id: number;
     spoiler: boolean;
     type: MessageComponentTypes;
+};
+
+export type ContentScanMetadataResponse = {
+    flags: number;
 };
 
 export type CustomClientThemeResponse = {
@@ -810,6 +831,20 @@ export type MentionableSelectComponentResponse = {
     type: MessageComponentTypes;
 };
 
+export type MenuActionItemComponentForMessageRequest = {
+    custom_id?: string | null;
+    description?: string | null;
+    disabled?: boolean | null;
+    emoji?: ComponentEmojiForRequest;
+    id?: number | null;
+    label: string;
+    style?: MenuActionItemStyleTypes;
+    type: MessageComponentTypes;
+    url?: string | null;
+};
+
+export type MenuActionItemStyleTypes = 1 | 2 | 3;
+
 export type MessageActivityResponse = {
     party_id?: string;
     type: ActivityActionTypes;
@@ -872,12 +907,12 @@ export type MessageComponentInteractionMetadataResponse = {
 
 export type MessageComponentSeparatorSpacingSize = 1 | 2;
 
-export type MessageComponentTypes = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 17 | 18 | 19 | 21 | 22 | 23;
+export type MessageComponentTypes = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 17 | 18 | 19 | 21 | 22 | 23 | 24 | 25 | 26 | 28;
 
 export type MessageCreateRequest = {
     allowed_mentions?: MessageAllowedMentionsRequest;
     attachments?: Array<MessageAttachmentRequest> | null;
-    components?: Array<ActionRowComponentForMessageRequest | ContainerComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest> | null;
+    components?: Array<ActionRowComponentForMessageRequest | CollapsibleComponentForMessageRequest | ContainerComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest> | null;
     content?: string | null;
     embeds?: Array<RichEmbed> | null;
     enforce_nonce?: boolean | null;
@@ -893,7 +928,7 @@ export type MessageCreateRequest = {
 export type MessageEditRequestPartial = {
     allowed_mentions?: MessageAllowedMentionsRequest;
     attachments?: Array<MessageAttachmentRequest> | null;
-    components?: Array<ActionRowComponentForMessageRequest | ContainerComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest> | null;
+    components?: Array<ActionRowComponentForMessageRequest | CollapsibleComponentForMessageRequest | ContainerComponentForMessageRequest | FileComponentForMessageRequest | MediaGalleryComponentForMessageRequest | SectionComponentForMessageRequest | SeparatorComponentForMessageRequest | TextDisplayComponentForMessageRequest> | null;
     content?: string | null;
     embeds?: Array<RichEmbed> | null;
     flags?: number | null;
@@ -1044,7 +1079,7 @@ export type MessageResponse = {
     author: UserResponse;
     call?: MessageCallResponse;
     channel_id: SnowflakeType;
-    components: Array<ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
+    components: Array<ActionRowComponentResponse | CollapsibleComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
     content: string;
     edited_timestamp: string | null;
     embeds: Array<MessageEmbedResponse>;
@@ -1101,7 +1136,7 @@ export type MessageType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 
 export type MinimalContentMessageResponse = {
     attachments: Array<MessageAttachmentResponse>;
-    components: Array<ActionRowComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
+    components: Array<ActionRowComponentResponse | CollapsibleComponentResponse | ContainerComponentResponse | FileComponentResponse | MediaGalleryComponentResponse | SectionComponentResponse | SeparatorComponentResponse | TextDisplayComponentResponse>;
     content: string;
     edited_timestamp: string | null;
     embeds: Array<MessageEmbedResponse>;
@@ -1128,6 +1163,21 @@ export type ModalSubmitInteractionMetadataResponse = {
 export type NameplatePalette = 'crimson' | 'berry' | 'sky' | 'teal' | 'forest' | 'bubble_gum' | 'violet' | 'cobalt' | 'clover' | 'lemon' | 'white' | 'black';
 
 export type OAuth2Scopes = 'identify' | 'email' | 'connections' | 'guilds' | 'guilds.join' | 'guilds.members.read' | 'gdm.join' | 'bot' | 'rpc' | 'rpc.notifications.read' | 'rpc.voice.read' | 'rpc.voice.write' | 'rpc.video.read' | 'rpc.video.write' | 'rpc.screenshare.read' | 'rpc.screenshare.write' | 'rpc.activities.write' | 'webhook.incoming' | 'messages.read' | 'applications.builds.upload' | 'applications.builds.read' | 'applications.commands' | 'applications.commands.permissions.update' | 'applications.commands.update' | 'applications.store.update' | 'applications.entitlements' | 'activities.read' | 'activities.write' | 'activities.invites.write' | 'relationships.read' | 'voice' | 'dm_channels.read' | 'role_connections.write' | 'openid';
+
+export type OverflowMenuComponentForMessageRequest = {
+    groups: Array<OverflowMenuGroupRequest>;
+    id?: number | null;
+    type: MessageComponentTypes;
+};
+
+export type OverflowMenuComponentResponse = {
+    id: number;
+};
+
+export type OverflowMenuGroupRequest = {
+    components: Array<MenuActionItemComponentForMessageRequest>;
+    label?: string | null;
+};
 
 export type PollAnswerCreateRequest = {
     /**
@@ -1337,7 +1387,6 @@ export type PrivateApplicationResponse = {
     terms_of_service_url?: string;
     type?: ApplicationTypes;
     verify_key: string;
-    vibegrations_project_id?: SnowflakeType;
 };
 
 export type PrivateChannelResponse = {
@@ -1629,14 +1678,14 @@ export type ScheduledEventUserResponse = {
 };
 
 export type SectionComponentForMessageRequest = {
-    accessory: ButtonComponentForMessageRequest | ThumbnailComponentForMessageRequest;
+    accessory: ButtonComponentForMessageRequest | OverflowMenuComponentForMessageRequest | ThumbnailComponentForMessageRequest;
     components: Array<TextDisplayComponentForMessageRequest>;
     id?: number | null;
     type: MessageComponentTypes;
 };
 
 export type SectionComponentResponse = {
-    accessory: ButtonComponentResponse | ThumbnailComponentResponse;
+    accessory: ButtonComponentResponse | OverflowMenuComponentResponse | ThumbnailComponentResponse;
     components: Array<TextDisplayComponentResponse>;
     id: number;
     type: MessageComponentTypes;
@@ -1912,6 +1961,7 @@ export type ThumbnailComponentForMessageRequest = {
     description?: string | null;
     id?: number | null;
     media: UnfurledMediaRequest;
+    size?: ThumbnailComponentSizes;
     spoiler?: boolean | null;
     type: MessageComponentTypes;
 };
@@ -1923,6 +1973,8 @@ export type ThumbnailComponentResponse = {
     spoiler: boolean;
     type: MessageComponentTypes;
 };
+
+export type ThumbnailComponentSizes = 0 | 1 | 2 | 3 | 4;
 
 export type UInt32Type = number;
 
@@ -1936,10 +1988,14 @@ export type UnfurledMediaRequestWithAttachmentReferenceRequired = {
 
 export type UnfurledMediaResponse = {
     attachment_id?: SnowflakeType;
+    content_scan_metadata?: ContentScanMetadataResponse;
     content_type?: string | null;
+    flags?: number;
     height?: number | null;
     id: SnowflakeType;
-    proxy_url: string;
+    placeholder?: string | null;
+    placeholder_version?: number | null;
+    proxy_url?: string;
     url: string;
     width?: number | null;
 };
